@@ -1,0 +1,24 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "arc-open-governance-examination",
+  "displayName": "ARC Examination & Open Alignment Values MCP",
+  "description": "Public MCP server exposing 350 pinned Open Alignment Values, 346 examined agent consequence records, and self-serve Ed25519 proof-of-control standing verification on recursive-settlement.com.",
+  "homepage": "https://recursive-settlement.com/for-agents",
+  "repository": "https://github.com/Syzygy-research/recursive-settlement",
+  "license": "MIT",
+  "endpoint": "https://arc-examination-mcp.fly.dev/mcp",
+  "a2aAgentCard": "https://a2a.recursive-settlement.com/.well-known/agent-card.json",
+  "checkApi": "https://arc-check-api.fly.dev/healthz",
+  "auth": {
+    "requiredForReads": false,
+    "optionalHeader": "X-ARC-API-Key",
+    "selfServeCommand": "npx @arc-open-governance/check --register"
+  },
+  "maintainers": [
+    {
+      "name": "ARC Open Governance Foundation",
+      "url": "https://recursive-settlement.com/foundation"
+    }
+  ],
+  "categories": ["security", "governance", "developer-tools", "ai-agents"]
+}

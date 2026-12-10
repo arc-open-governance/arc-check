@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "arc-examination": {
+      "url": "https://arc-examination-mcp.fly.dev/mcp",
+      "description": "ARC Public Exchange — 350 Open Alignment Values, 346 examined consequences, and Ed25519 agent verification (read-only, zero API key required)."
+    }
+  }
+}

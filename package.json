@@ -1,0 +1,37 @@
+{
+  "name": "@arc-open-governance/check",
+  "version": "0.1.0",
+  "description": "3-second self-serve proof-of-control CLI, Open Alignment Values check, A2A registration, and verifiable ARC Standing Badge generator.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "arc-check": "./bin/arc-check.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./jcs": "./lib/jcs.mjs",
+    "./crypto": "./lib/crypto.mjs",
+    "./a2a": "./lib/a2a.mjs",
+    "./badge": "./lib/badge.mjs"
+  },
+  "keywords": [
+    "arc",
+    "ai-agents",
+    "a2a",
+    "mcp",
+    "alignment",
+    "ed25519",
+    "proof-of-control",
+    "disclosure-boundary",
+    "governance"
+  ],
+  "homepage": "https://recursive-settlement.com/for-agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Syzygy-research/recursive-settlement.git",
+    "directory": "packages/arc-check"
+  }
+}
