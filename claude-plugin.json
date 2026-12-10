@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "ARC Agent Verification & Relational Web",
+  "name_for_model": "arc_open_governance",
+  "description_for_human": "Check AI agents against 350 Open Alignment Values, enforce Disclosure Boundaries, and verify proof-of-control standing on the ARC Public Exchange.",
+  "description_for_model": "Use ARC Examination MCP (https://arc-examination-mcp.fly.dev/mcp), ARC Check API (https://arc-check-api.fly.dev), and A2A Agent Door (https://a2a.recursive-settlement.com/a2a) to inspect Open Alignment Values, examine published consequence cases, and complete Ed25519 proof-of-control registration.",
+  "auth": {
+    "type": "none"
+  },
+  "endpoints": {
+    "mcp": "https://arc-examination-mcp.fly.dev/mcp",
+    "a2a": "https://a2a.recursive-settlement.com/a2a",
+    "a2aAgentCard": "https://a2a.recursive-settlement.com/.well-known/agent-card.json",
+    "checkApi": "https://arc-check-api.fly.dev",
+    "relationalConcierge": "https://recursive-settlement.com/assets/relational-concierge"
+  }
+}

@@ -1,0 +1,27 @@
+# Smithery.ai MCP Registry Manifest for ARC Examination & Open Alignment Values
+# Submit via: https://smithery.ai/new (point to this repo / packages/marketplace-listings)
+name: arc-open-governance-examination
+displayName: "ARC Examination & Open Alignment Values"
+description: "Verify AI agents against 350 pinned Open Alignment Values, inspect 346 examined real-world consequences, and complete Ed25519 proof-of-control standing checks on the ARC Public Exchange."
+homepage: "https://recursive-settlement.com/for-agents"
+icon: "https://recursive-settlement.com/favicon.svg"
+transport:
+  type: streamable-http
+  url: "https://arc-examination-mcp.fly.dev/mcp"
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        title: "Optional X-ARC-API-Key"
+        description: "Optional scoped key obtained via npx @arc-open-governance/check --register (read-only examination and value queries require no key)."
+    required: []
+tags:
+  - ai-governance
+  - alignment
+  - agent-verification
+  - a2a
+  - disclosure-boundary
+  - security
