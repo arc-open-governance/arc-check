@@ -10,6 +10,7 @@ import {
   loadOrCreateIdentity,
   registerProofOfControl,
   renderBadgeMarkdown,
+  agentPageUrl,
   renderStandingBadgeSvg,
   runLocalBoundaryChecks,
 } from '../lib/index.mjs';
@@ -20,6 +21,9 @@ function parseArgs(argv) {
     dir: process.cwd(),
     github: null,
     register: false,
+    attest: false,
+    claim: null,
+    doorUrl: 'https://noetica-public.fly.dev/v1/check',
     dryRun: false,
     offline: false,
     json: false,
@@ -36,6 +40,10 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === '--help' || a === '-h') opts.help = true;
     else if (a === '--register') opts.register = true;
+    else if (a === '--attest') opts.attest = true;
+    else if (a === '--claim' && argv[i + 1]) opts.claim = argv[++i];
+    else if (a === '--door-url' && argv[i + 1]) opts.doorUrl = argv[++i];
+    else if (a === '--actor' && argv[i + 1]) opts.agent = argv[++i];
     else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--offline') opts.offline = true;
     else if (a === '--json') opts.json = true;
@@ -63,6 +71,9 @@ Options:
   --dir <path>           Target directory to scan for boundary hygiene (default: cwd)
   --github <handle>      Use GitHub handle as A2A identity (default: Ed25519 agent-key)
   --register             Complete live A2A request-api-key Ed25519 proof-of-control handshake
+  --attest               Send zero-auth live check to noetica-public /v1/check for an Ed25519 receipt & SVG badge
+  --claim <text>         Optional verifiable claim text sent with --attest
+  --actor <name>         Alias for --agent
   --dry-run              Generate signed A2A proof-of-control payload without network calls
   --offline              Skip live Check API health fetch (uses pinned 350-value registry)
   --badge-out <file>     Write verifiable SVG Standing Badge to path
@@ -132,6 +143,28 @@ async function main() {
     registration,
   });
 
+  let doorAttestation = null;
+  if (opts.attest && !opts.offline && !opts.dryRun) {
+    try {
+      const claimText = opts.claim ||
+        `Local ARC boundary scan (${boundary.scannedFiles} files, ${boundary.highSeverityCount} high findings, status=${boundary.passed ? 'PASS' : 'HOLD'}) with approval & provenance verification.`;
+      const r = await fetch(opts.doorUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          actor: opts.github || opts.agent,
+          claim: claimText,
+          artifact_sha256: receipt.receiptSha256,
+          surface: 'cli',
+          framework: 'arc-check',
+        }),
+      });
+      if (r.ok) doorAttestation = await r.json();
+    } catch {
+      doorAttestation = { ok: false, error: 'door_unreachable' };
+    }
+  }
+
   const badgeSvg = renderStandingBadgeSvg({
     agentName: opts.agent,
     standing: receipt.standing,
@@ -160,6 +193,7 @@ async function main() {
       badgeMarkdown,
       badgeOut: opts.badgeOut,
       receiptOut: opts.receiptOut,
+      doorAttestation,
       a2a: registration
         ? {
             mode: registration.mode,
@@ -184,7 +218,17 @@ async function main() {
     }
     if (opts.badgeOut) console.log(`  SVG Badge:   ${opts.badgeOut}`);
     if (opts.receiptOut) console.log(`  Receipt JSON:${opts.receiptOut}`);
+    if (doorAttestation && doorAttestation.ok) {
+      console.log(`  Live Door:   ${doorAttestation.receipt_id} (verdict=${doorAttestation.verdict}, score=${doorAttestation.score}/100)`);
+      console.log(`  Verify URL:  ${doorAttestation.verify_url}`);
+      console.log(`  Live Badge:  ${doorAttestation.badge_markdown}`);
+    }
     console.log(`  README Badge:\n    ${badgeMarkdown}\n`);
+    if (boundary.passed && receipt.standing !== 'dry-run') {
+      console.log('  Next step: paste the line above into your README.md next to the SVG file.');
+      console.log(`  Your register page: ${agentPageUrl(opts.agent)}`);
+      console.log('  The page lists you only once your name is in the register snapshot; until then it says so.\n');
+    }
   }
 
   process.exit(boundary.passed ? 0 : 2);
