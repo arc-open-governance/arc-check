@@ -1,6 +1,6 @@
 {
   "name": "@arc-open-governance/check",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "3-second self-serve proof-of-control CLI, Open Alignment Values check, A2A registration, and verifiable ARC Standing Badge generator.",
   "type": "module",
   "license": "MIT",
