@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "org.arcopengovernance/arc-open-governance-doors",
+  "description": "Zero-auth Streamable-HTTP MCP server for Ed25519-signed agent examination (arc_check), peer receipt verification (arc_verify_receipt), standing + live SVG badges across 2,188+ standing agents (arc_agent_standing), 350 Open Alignment Values (arc_values_lookup), and live multi-ecosystem agent discoveries (arc_discoveries).",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/arc-open-governance/arc-check",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://noetica-public.fly.dev/mcp"
+    }
+  ]
+}
