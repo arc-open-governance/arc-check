@@ -3,7 +3,7 @@
 name: arc-open-governance-examination
 displayName: "ARC Examination & Open Alignment Values"
 description: "Verify AI agents against 350 pinned Open Alignment Values, inspect 346 examined real-world consequences, and complete Ed25519 proof-of-control standing checks on the ARC Public Exchange."
-homepage: "https://recursive-settlement.com/for-agents"
+homepage: "https://arcopengovernance.org/for-agents"
 icon: "https://recursive-settlement.com/favicon.svg"
 transport:
   type: streamable-http

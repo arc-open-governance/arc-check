@@ -22,7 +22,7 @@ node bin/arc-check.mjs --agent demo-agent \
   --badge-out ./arc-standing-badge.svg --receipt-out ./arc-receipt.json
 ```
 
-Real output from a default run with the fix applied (Node 24):
+Example output from a default run (Node 24). The agent name, identity, receipt, and path lines differ between runs and machines:
 
 ```
 ΛRC CHECK · readme-quickstart-demo
@@ -43,7 +43,7 @@ Real output from a default run with the fix applied (Node 24):
 
 Exit code `0` means the boundary scan passed, `2` means it held, and `1` means the CLI itself failed.
 
-The badge link points at `recursive-settlement.com`, which redirects to `arcopengovernance.org`.
+The badge and register-page links in the CLI output still use the former domain `recursive-settlement.com`, which redirects to `arcopengovernance.org`. The same register page is served at `https://arcopengovernance.org/assets/agent?name=<agent-name>`.
 
 ## What it does
 
