@@ -11,7 +11,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://noetica-public.fly.dev/mcp"
+      "url": "https://api.arcopengovernance.org/mcp"
     }
   ]
 }
